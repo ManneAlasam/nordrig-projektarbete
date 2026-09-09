@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.angular/cache
+/tmp
+/out-tsc
+coverage/
+
+# Databas (skapas av server, ska inte checkas in)
+*.db
+*.sqlite
+
+# Miljövariabler
+.env
+
+# IDE / editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
