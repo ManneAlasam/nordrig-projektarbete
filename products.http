@@ -1,0 +1,33 @@
+### Hämta alla produkter
+GET http://localhost:3000/api/products
+
+###
+
+### Sök produkter
+GET http://localhost:3000/api/products/search?q=test
+
+###
+
+### Hämta en produkt via slug (byt ut mot ett riktigt slug-värde)
+GET http://localhost:3000/api/products/rtx-5080-astral
+
+###
+
+### Skapa en ny produkt
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "name": "RTX 5080 Astral",
+  "description": "High-end graphics card for gaming and content creation.",
+  "brand": "MSI",
+  "sku": "ABC123",
+  "price": 12999,
+  "image": "https://example.com/rtx-5080-astral.jpg",
+  "publishDate": "2026-01-01"
+}
+
+###
+
+### Ta bort en produkt (byt ut mot ett riktigt id från svaret ovan)
+DELETE http://localhost:3000/api/products/1

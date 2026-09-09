@@ -2,5 +2,11 @@
   "name": "nordrig",
   "version": "1.0.0",
   "private": true,
-  "scripts": {}
+  "scripts": {
+    "format": "prettier --write \"client/**/*.{ts,html,css}\" \"server/**/*.ts\"",
+    "format:check": "prettier --check \"client/**/*.{ts,html,css}\" \"server/**/*.ts\""
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
+  }
 }
