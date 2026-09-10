@@ -1,1 +1,92 @@
-<p>footer works!</p>
+<footer class="border-t border-line bg-surface">
+  <div class="grid grid-cols-2 gap-4 px-4 py-5 sm:grid-cols-4">
+    <div class="flex items-center gap-2 text-sm text-muted font-bold">
+      <svg lucideGlobe [size]="30" class="shrink-0 text-orange"></svg>
+      Fri frakt över 999 kr
+    </div>
+    <div class="flex items-center gap-2 text-sm text-muted font-bold">
+      <svg lucidePlane [size]="30" class="shrink-0 text-orange"></svg>
+      Expressfrakt 24h
+    </div>
+    <div class="flex items-center gap-2 text-sm text-muted font-bold">
+      <svg lucideShield [size]="30" class="shrink-0 text-orange"></svg>
+      Säkra betalningar
+    </div>
+    <div class="flex items-center gap-2 text-sm text-muted font-bold">
+      <svg lucideSparkles [size]="30" class="shrink-0 text-orange"></svg>
+      Nya komponenter varje vecka
+    </div>
+  </div>
+
+  <div
+    class="grid grid-cols-1 gap-6 border-t border-line px-4 py-6 sm:grid-cols-3"
+  >
+    <div>
+      <h3 class="mb-2 text-sm font-semibold text-ink">Populära kategorier</h3>
+      <nav class="flex flex-col gap-1.5">
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Processorer
+        </button>
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Grafikkort
+        </button>
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          RAM
+        </button>
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Lagring
+        </button>
+      </nav>
+    </div>
+
+    <div>
+      <h3 class="mb-2 text-sm font-semibold text-ink">Mina sidor</h3>
+      <nav class="flex flex-col gap-1.5">
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Mina ordrar
+        </button>
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Mitt konto
+        </button>
+      </nav>
+    </div>
+
+    <div>
+      <h3 class="mb-2 text-sm font-semibold text-ink">Kundtjänst</h3>
+      <nav class="flex flex-col gap-1.5">
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Returpolicy
+        </button>
+        <button
+          type="button"
+          class="text-left text-sm text-muted hover:text-orange"
+        >
+          Integritetspolicy
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="border-t border-line px-4 py-4 text-xs text-muted">© NordRig</div>
+</footer>
