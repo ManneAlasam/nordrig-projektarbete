@@ -1,0 +1,118 @@
+<header class="border-b border-line bg-surface">
+  <div class="flex items-center gap-4 px-4 py-3">
+    <a routerLink="/" class="shrink-0">
+      <img
+        ngSrc="logo.png"
+        width="2103"
+        height="748"
+        priority
+        alt="NordRig"
+        class="h-8 w-auto"
+      />
+    </a>
+
+    <div class="hidden sm:block">
+      <div class="relative w-full max-w-[260px]">
+        <label for="search-desktop" class="sr-only">Sök produkter</label>
+        <svg
+          lucideSearch
+          [size]="16"
+          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted"
+        ></svg>
+        <input
+          id="search-desktop"
+          type="search"
+          placeholder="Sök produkter..."
+          class="w-full rounded-md border border-line bg-surface-2 py-1.5 pr-3 pl-8 text-sm text-ink placeholder:text-muted focus:border-orange focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="ml-auto flex items-center gap-3">
+      <button type="button" aria-label="Favoriter">
+        <svg lucideHeart aria-hidden="true" [size]="20"></svg>
+      </button>
+
+      <a routerLink="/basket" aria-label="Varukorg">
+        <svg lucideShoppingCart aria-hidden="true" [size]="20"></svg>
+      </a>
+
+      <button
+        type="button"
+        class="sm:hidden"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-label="Öppna meny"
+        (click)="toggleMenu()"
+      >
+        @if (isMenuOpen()) {
+          <svg lucideX aria-hidden="true" [size]="22"></svg>
+        } @else {
+          <svg lucideMenu aria-hidden="true" [size]="22"></svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  <nav class="hidden gap-4 px-4 pb-3 sm:flex">
+    <button type="button" class="text-sm text-ink hover:text-orange">
+      Nyheter
+    </button>
+    <button type="button" class="text-sm text-ink hover:text-orange">
+      Topplistan
+    </button>
+    <button type="button" class="text-sm text-ink hover:text-orange">
+      Rea
+    </button>
+    <button type="button" class="text-sm text-ink hover:text-orange">
+      Kampanjer
+    </button>
+  </nav>
+
+  @if (isMenuOpen()) {
+    <div
+      class="flex flex-col gap-3 border-t border-line-soft px-4 py-3 sm:hidden"
+    >
+      <div class="relative">
+        <label for="search-mobile" class="sr-only">Sök produkter</label>
+        <svg
+          lucideSearch
+          [size]="16"
+          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted"
+        ></svg>
+        <input
+          id="search-mobile"
+          type="search"
+          placeholder="Sök produkter..."
+          class="w-full rounded-md border border-line bg-surface-2 py-2 pr-3 pl-8 text-sm text-ink placeholder:text-muted focus:border-orange focus:outline-none"
+        />
+      </div>
+
+      <nav class="flex flex-col gap-1">
+        <button
+          type="button"
+          class="rounded-md px-2 py-2 text-left text-sm text-ink hover:bg-surface-2 hover:text-orange"
+        >
+          Nyheter
+        </button>
+        <button
+          type="button"
+          class="rounded-md px-2 py-2 text-left text-sm text-ink hover:bg-surface-2 hover:text-orange"
+        >
+          Topplistan
+        </button>
+        <button
+          type="button"
+          class="rounded-md px-2 py-2 text-left text-sm text-ink hover:bg-surface-2 hover:text-orange"
+        >
+          Rea
+        </button>
+        <button
+          type="button"
+          class="rounded-md px-2 py-2 text-left text-sm text-ink hover:bg-surface-2 hover:text-orange"
+        >
+          Kampanjer
+        </button>
+      </nav>
+    </div>
+  }
+</header>
