@@ -1,51 +1,65 @@
 {
-  "hash": "502a699a",
-  "configHash": "ed79f0ae",
+  "hash": "3cc3e1a6",
+  "configHash": "3e5b051e",
   "lockfileHash": "cb779649",
-  "browserHash": "67f50b49",
+  "browserHash": "e4888c71",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "587917be",
+      "fileHash": "b6b9cd84",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "59f7b13a",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "55d55c26",
+      "fileHash": "8fa45a52",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "ee229447",
+      "fileHash": "b22f6951",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "11151ab7",
+      "fileHash": "b0d5c24b",
       "needsInterop": false
     },
     "@lucide/angular": {
       "src": "../../../../../../node_modules/@lucide/angular/fesm2022/lucide-angular.mjs",
       "file": "@lucide_angular.js",
-      "fileHash": "b514bbd3",
+      "fileHash": "a875e0f8",
       "needsInterop": false
     }
   },
   "chunks": {
-    "common-CR6iz3V7": {
-      "file": "common-CR6iz3V7.js",
+    "_platform_location-chunk-CIZ3Zb1e": {
+      "file": "_platform_location-chunk-CIZ3Zb1e.js",
+      "isDynamicEntry": false
+    },
+    "common-wdamUWKm": {
+      "file": "common-wdamUWKm.js",
       "isDynamicEntry": false
     },
     "core-Bo2E9ccG": {
       "file": "core-Bo2E9ccG.js",
       "isDynamicEntry": false
     },
-    "platform-browser-CHbWihDS": {
-      "file": "platform-browser-CHbWihDS.js",
+    "http-PAWsE2Gy": {
+      "file": "http-PAWsE2Gy.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-DwPxSIwy": {
+      "file": "platform-browser-DwPxSIwy.js",
       "isDynamicEntry": false
     }
   }
