@@ -11,6 +11,7 @@ import { Title } from '@angular/platform-browser';
 import { Product } from '../../models/products';
 import { LucideChevronLeft, LucideChevronRight } from '@lucide/angular';
 import { RouterLink } from '@angular/router';
+import { BasketService } from '../../services/basket';
 
 @Component({
   imports: [RouterLink, LucideChevronLeft, LucideChevronRight],
@@ -24,6 +25,8 @@ export class ProductDetail {
   slug = input.required<string>();
 
   private titleService = inject(Title);
+
+  private basketService = inject(BasketService);
 
   // Hämtar produkten baserat på slugen. Körs om automatiskt om slug() ändras.
   product = httpResource<Product>(() => `/api/products/${this.slug()}`);
@@ -78,6 +81,8 @@ export class ProductDetail {
   }
 
   addToBasket(): void {
-    //TODO: varukorgslogik
+    const product = this.product.value();
+    if (!product) return;
+    this.basketService.addItem(product);
   }
 }
