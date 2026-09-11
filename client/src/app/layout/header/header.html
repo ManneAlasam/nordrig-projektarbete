@@ -1,14 +1,7 @@
 <header class="border-b border-line bg-surface">
   <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
     <a routerLink="/" class="shrink-0">
-      <img
-        ngSrc="logo.png"
-        width="2103"
-        height="748"
-        priority
-        alt="NordRig"
-        class="h-8 w-auto"
-      />
+      <img src="logo.png" alt="NordRig" class="h-8 w-auto" />
     </a>
 
     <div class="hidden sm:block">
@@ -28,43 +21,62 @@
       </div>
     </div>
 
-    <div class="ml-auto flex items-center gap-3">
-      <button type="button" aria-label="Favoriter">
-        <svg lucideHeart aria-hidden="true" [size]="20"></svg>
+    <div class="ml-auto flex items-center gap-4">
+      <button
+        type="button"
+        aria-label="Favoriter"
+        class="text-ink transition-transform duration-200 hover:scale-110 hover:text-orange active:scale-95"
+      >
+        <svg lucideHeart aria-hidden="true" [size]="20" class="sm:size-6"></svg>
       </button>
 
-      <a routerLink="/basket" aria-label="Varukorg">
-        <svg lucideShoppingCart aria-hidden="true" [size]="20"></svg>
+      <a
+        routerLink="/basket"
+        aria-label="Varukorg"
+        class="text-ink transition-transform duration-200 hover:scale-110 hover:text-orange active:scale-95"
+      >
+        <svg lucideShoppingCart aria-hidden="true" [size]="20" class="sm:size-6"></svg>
       </a>
 
       <button
         type="button"
-        class="sm:hidden"
+        class="relative flex h-5 w-5 shrink-0 items-center justify-center sm:hidden"
         [attr.aria-expanded]="isMenuOpen()"
         aria-label="Öppna meny"
         (click)="toggleMenu()"
       >
-        @if (isMenuOpen()) {
-          <svg lucideX aria-hidden="true" [size]="22"></svg>
-        } @else {
-          <svg lucideMenu aria-hidden="true" [size]="22"></svg>
-        }
+        <span
+          class="absolute left-0 h-0.5 w-5 rounded-full bg-ink transition-all duration-300"
+          [ngClass]="isMenuOpen() ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-0'"
+        ></span>
+        <span
+          class="absolute top-1/2 left-0 h-0.5 w-5 -translate-y-1/2 rounded-full bg-ink transition-all duration-300"
+          [ngClass]="isMenuOpen() ? 'opacity-0' : 'opacity-100'"
+        ></span>
+        <span
+          class="absolute left-0 h-0.5 w-5 rounded-full bg-ink transition-all duration-300"
+          [ngClass]="isMenuOpen() ? 'bottom-1/2 translate-y-1/2 -rotate-45' : 'bottom-0'"
+        ></span>
       </button>
     </div>
   </div>
 
-  <nav class="mx-auto hidden max-w-7xl gap-4 px-4 pb-3 sm:flex">
-    <button type="button" class="text-sm text-ink hover:text-orange">
+  <nav class="mx-auto hidden max-w-7xl gap-6 px-4 pb-3 sm:flex">
+    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
       Nyheter
+      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
     </button>
-    <button type="button" class="text-sm text-ink hover:text-orange">
+    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
       Topplistan
+      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
     </button>
-    <button type="button" class="text-sm text-ink hover:text-orange">
+    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
       Rea
+      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
     </button>
-    <button type="button" class="text-sm text-ink hover:text-orange">
+    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
       Kampanjer
+      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
     </button>
   </nav>
 

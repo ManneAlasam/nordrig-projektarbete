@@ -1,23 +1,15 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
-import {
-  LucideSearch,
-  LucideHeart,
-  LucideShoppingCart,
-  LucideMenu,
-  LucideX,
-} from '@lucide/angular';
+import { NgClass } from '@angular/common';
+import { LucideSearch, LucideHeart, LucideShoppingCart } from '@lucide/angular';
 
 @Component({
   imports: [
     RouterLink,
-    NgOptimizedImage,
+    NgClass,
     LucideSearch,
     LucideHeart,
     LucideShoppingCart,
-    LucideMenu,
-    LucideX,
   ],
   selector: 'app-header',
   styleUrl: './header.css',

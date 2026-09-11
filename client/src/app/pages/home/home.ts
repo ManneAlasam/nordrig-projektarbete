@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
 import { LucideHeart, LucideArrowRight } from '@lucide/angular';
 import { Product } from '../../models/products';
 
 @Component({
-  imports: [RouterLink, NgOptimizedImage, LucideHeart, LucideArrowRight],
+  imports: [RouterLink, LucideHeart, LucideArrowRight],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',

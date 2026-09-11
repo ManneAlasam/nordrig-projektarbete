@@ -1,8 +1,7 @@
 <section
   class="relative mx-auto my-6 flex min-h-112 max-w-7xl items-center overflow-hidden rounded-lg bg-surface px-4 py-16 sm:px-12"
 >
-  >
-  <img ngSrc="hero.png" fill priority alt="" class="object-cover" />
+  <img src="hero.png" alt="" class="absolute inset-0 h-full w-full object-cover" />
   <div
     class="absolute inset-0 bg-linear-to-r from-bg from-25% via-bg/70 via-55% to-bg/20"
   ></div>
@@ -43,7 +42,7 @@
   } @else if (products.value().length === 0) {
     <p class="text-sm text-muted">Inga produkter tillgängliga just nu.</p>
   } @else {
-    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       @for (product of products.value(); track product.id) {
         <a
           [routerLink]="['/products', product.slug]"
@@ -67,9 +66,8 @@
           </button>
 
           <img
-            [ngSrc]="product.image"
-            width="300"
-            height="300"
+            [src]="product.image"
+            [alt]="product.name"
             class="aspect-square w-full object-cover"
           />
 
