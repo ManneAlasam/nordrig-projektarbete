@@ -5,7 +5,10 @@
     </a>
 
     <div class="hidden sm:block">
-      <div class="relative w-full max-w-65">
+      <form
+        (ngSubmit)="onSearch(searchDesktop.value)"
+        class="relative w-full max-w-65"
+      >
         <label for="search-desktop" class="sr-only">Sök produkter</label>
         <svg
           lucideSearch
@@ -13,12 +16,24 @@
           class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted"
         ></svg>
         <input
+          #searchDesktop
           id="search-desktop"
           type="search"
           placeholder="Sök produkter..."
-          class="w-full rounded-md border border-line bg-surface-2 py-1.5 pr-3 pl-8 text-sm text-ink placeholder:text-muted focus:border-orange focus:outline-none"
+          (input)="searchValue.set(searchDesktop.value)"
+          class="w-full rounded-md border border-line bg-surface-2 py-1.5 pr-8 pl-8 text-sm text-ink placeholder:text-muted focus:border-orange focus:outline-none"
         />
-      </div>
+        @if (searchValue()) {
+          <button
+            type="button"
+            (click)="clearSearch(searchDesktop)"
+            aria-label="Rensa sökfält"
+            class="absolute top-1/2 right-2 -translate-y-1/2 text-muted hover:text-orange"
+          >
+            <svg lucideX aria-hidden="true" [size]="14"></svg>
+          </button>
+        }
+      </form>
     </div>
 
     <div class="ml-auto flex items-center gap-4">
@@ -35,7 +50,12 @@
         aria-label="Varukorg"
         class="text-ink transition-transform duration-200 hover:scale-110 hover:text-orange active:scale-95"
       >
-        <svg lucideShoppingCart aria-hidden="true" [size]="20" class="sm:size-6"></svg>
+        <svg
+          lucideShoppingCart
+          aria-hidden="true"
+          [size]="20"
+          class="sm:size-6"
+        ></svg>
       </a>
 
       <button
@@ -47,7 +67,9 @@
       >
         <span
           class="absolute left-0 h-0.5 w-5 rounded-full bg-ink transition-all duration-300"
-          [ngClass]="isMenuOpen() ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-0'"
+          [ngClass]="
+            isMenuOpen() ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-0'
+          "
         ></span>
         <span
           class="absolute top-1/2 left-0 h-0.5 w-5 -translate-y-1/2 rounded-full bg-ink transition-all duration-300"
@@ -55,28 +77,50 @@
         ></span>
         <span
           class="absolute left-0 h-0.5 w-5 rounded-full bg-ink transition-all duration-300"
-          [ngClass]="isMenuOpen() ? 'bottom-1/2 translate-y-1/2 -rotate-45' : 'bottom-0'"
+          [ngClass]="
+            isMenuOpen() ? 'bottom-1/2 translate-y-1/2 -rotate-45' : 'bottom-0'
+          "
         ></span>
       </button>
     </div>
   </div>
 
   <nav class="mx-auto hidden max-w-7xl gap-6 px-4 pb-3 sm:flex">
-    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
+    <button
+      type="button"
+      class="group relative text-sm text-ink hover:text-orange sm:text-base"
+    >
       Nyheter
-      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
+      <span
+        class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"
+      ></span>
     </button>
-    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
+    <button
+      type="button"
+      class="group relative text-sm text-ink hover:text-orange sm:text-base"
+    >
       Topplistan
-      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
+      <span
+        class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"
+      ></span>
     </button>
-    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
+    <button
+      type="button"
+      class="group relative text-sm text-ink hover:text-orange sm:text-base"
+    >
       Rea
-      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
+      <span
+        class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"
+      ></span>
     </button>
-    <button type="button" class="group relative text-sm text-ink hover:text-orange sm:text-base">
+    <button
+      type="button"
+      class="group relative text-sm text-ink hover:text-orange sm:text-base"
+    >
       Kampanjer
-      <span class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"></span>
+      <span
+        class="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-orange transition-all duration-300 group-hover:w-full"
+      ></span>
     </button>
   </nav>
 
@@ -84,7 +128,7 @@
     <div
       class="mx-auto flex max-w-7xl flex-col gap-3 border-t border-line-soft px-4 py-3 sm:hidden"
     >
-      <div class="relative">
+      <form (ngSubmit)="onSearch(searchMobile.value)" class="relative">
         <label for="search-mobile" class="sr-only">Sök produkter</label>
         <svg
           lucideSearch
@@ -92,12 +136,24 @@
           class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted"
         ></svg>
         <input
+          #searchMobile
           id="search-mobile"
           type="search"
           placeholder="Sök produkter..."
-          class="w-full rounded-md border border-line bg-surface-2 py-2 pr-3 pl-8 text-sm text-ink placeholder:text-muted focus:border-orange focus:outline-none"
+          (input)="searchValue.set(searchMobile.value)"
+          class="w-full rounded-md border border-line bg-surface-2 py-2 pr-8 pl-8 text-sm text-ink placeholder:text-muted focus:border-orange focus:outline-none"
         />
-      </div>
+        @if (searchValue()) {
+          <button
+            type="button"
+            (click)="clearSearch(searchMobile)"
+            aria-label="Rensa sökfält"
+            class="absolute top-1/2 right-2 -translate-y-1/2 text-muted hover:text-orange"
+          >
+            <svg lucideX aria-hidden="true" [size]="14"></svg>
+          </button>
+        }
+      </form>
 
       <nav class="flex flex-col gap-1">
         <button

@@ -15,18 +15,20 @@ function createSlug(name: string): string {
 
 // Hämtar alla produkter eller filtrerar på söktermen om den finns
 // Sorterat på nyaste publicerad först
+
 export function getAllProducts(query?: string): Product[] {
   if (query) {
     return db
       .prepare(
-        `SELECT * FROM products WHERE name LIKE ? ORDER BY publishDate DESC`,
+        `SELECT * FROM products WHERE name LIKE ? AND publishDate <= ? ORDER BY publishDate DESC`,
       )
-      .all(`%${query}%`) as Product[];
+      .all(`%${query}%`, new Date().toISOString()) as Product[];
   }
-
   return db
-    .prepare(`SELECT * FROM products ORDER BY publishDate DESC`)
-    .all() as Product[];
+    .prepare(
+      `SELECT * FROM products WHERE publishDate <= ? ORDER BY publishDate DESC`,
+    )
+    .all(new Date().toISOString()) as Product[];
 }
 
 // Hämtar en enskild produkt baserat på dess slug.

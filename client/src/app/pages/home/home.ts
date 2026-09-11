@@ -18,6 +18,6 @@ export class Home {
   isNew(publishDate: string): boolean {
     const daysSincePublish =
       (Date.now() - new Date(publishDate).getTime()) / (1000 * 60 * 60 * 24);
-    return daysSincePublish <= 24;
+    return daysSincePublish <= 7;
   }
 }

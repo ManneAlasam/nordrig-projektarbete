@@ -1,0 +1,7 @@
+/* Webbläsarens inbyggda "rensa fält"-kryss för type="search" går inte
+   att styla (bara döljas) med CSS — det döljs här och ersätts med en
+   egen Lucide X-ikon i header.html/header.ts i stället. */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
