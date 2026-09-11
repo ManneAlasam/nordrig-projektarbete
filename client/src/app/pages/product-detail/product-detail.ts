@@ -61,6 +61,10 @@ export class ProductDetail {
   // Pilarna behövs bara om det faktiskt finns fler än 3 att bläddra mellan.
   showCarouselArrows = computed(() => this.similarProducts().length > 3);
 
+  // Visar en tillfällig bekräftelsetext på knappen efter att man lagt
+  // till produkten, återgår automatiskt efter 1,5 sekunder
+  justAdded = signal(false);
+
   nextSimilar(): void {
     const length = this.similarProducts().length;
     this.carouselIndex.update((i) => (i + 1) % length);
@@ -84,5 +88,8 @@ export class ProductDetail {
     const product = this.product.value();
     if (!product) return;
     this.basketService.addItem(product);
+
+    this.justAdded.set(true);
+    setTimeout(() => this.justAdded.set(false), 1500);
   }
 }

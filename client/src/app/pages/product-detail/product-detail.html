@@ -24,9 +24,13 @@
         <button
           type="button"
           (click)="addToBasket()"
-          class="mt-2 w-fit rounded-md bg-orange px-5 py-3 text-sm font-semibold text-bg hover:bg-orange-deep"
+          class="mt-2 w-fit rounded-md bg-orange px-5 py-3 text-sm font-semibold text-bg transition-colors duration-200 hover:bg-orange-deep"
         >
-          Lägg i varukorg
+          @if (justAdded()) {
+            Tillagd i varukorgen ✓
+          } @else {
+            Lägg i varukorg
+          }
         </button>
       </div>
     </div>

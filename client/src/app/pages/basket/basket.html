@@ -1,1 +1,66 @@
-<p>basket works!</p>
+<section class="mx-auto max-w-7xl px-4 py-8">
+  <h1 class="mb-6 text-xl font-semibold text-ink">Varukorgen</h1>
+
+  @if (basketService.items().length === 0) {
+    <p class="text-sm text-muted">Din varukorg är tom.</p>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-line text-left text-muted">
+            <th class="py-2 pr-4 font-medium">Produkt</th>
+            <th class="py-2 pr-4 font-medium">Pris</th>
+            <th class="py-2 pr-4 font-medium">Totalt</th>
+            <th class="py-2 pr-4 font-medium">Antal</th>
+            <th class="py-2"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of basketService.items(); track item.product.id) {
+            <tr class="border-b border-line-soft">
+              <td class="py-3 pr-4 text-ink">{{ item.product.name }}</td>
+              <td class="py-3 pr-4 text-ink">{{ item.product.price }} kr</td>
+              <td class="py-3 pr-4 text-ink">
+                {{ item.product.price * item.quantity }} kr
+              </td>
+              <td class="py-3 pr-4">
+                <select
+                  #quantitySelect
+                  (change)="
+                    onQuantityChange(item.product.id, quantitySelect.value)
+                  "
+                  class="rounded-md border border-line bg-surface-2 px-2 py-1 text-sm text-ink"
+                >
+                  @for (n of quantityOptions; track n) {
+                    <option [value]="n" [selected]="n === item.quantity">
+                      {{ n }}
+                    </option>
+                  }
+                </select>
+              </td>
+              <td class="py-3">
+                <button
+                  type="button"
+                  (click)="removeItem(item.product.id)"
+                  aria-label="Ta bort produkt"
+                  class="text-muted hover:text-orange"
+                >
+                  <svg lucideTrash aria-hidden="true" [size]="18"></svg>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 flex justify-end">
+      <a
+        routerLink="/checkout"
+        class="rounded-md bg-orange px-5 py-3 text-sm font-semibold text-bg hover:bg-orange-deep"
+      >
+        Till kassan
+      </a>
+    </div>
+  }
+</section>

@@ -47,8 +47,8 @@
 
       <a
         routerLink="/basket"
-        aria-label="Varukorg"
-        class="text-ink transition-transform duration-200 hover:scale-110 hover:text-orange active:scale-95"
+        aria-label="Varukorg, {{ basketService.totalItems() }} produkter"
+        class="relative text-ink transition-transform duration-200 hover:scale-110 hover:text-orange active:scale-95"
       >
         <svg
           lucideShoppingCart
@@ -56,6 +56,13 @@
           [size]="20"
           class="sm:size-6"
         ></svg>
+        @if (basketService.totalItems() > 0) {
+          <span
+            class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-semibold text-bg"
+          >
+            {{ basketService.totalItems() }}
+          </span>
+        }
       </a>
 
       <button

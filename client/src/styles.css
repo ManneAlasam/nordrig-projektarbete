@@ -28,3 +28,13 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* Tailwinds preflight nollställer <button> till cursor: default (samma
+   som vanlig text) istället för webbläsarens vanliga hand-pekare. Sätter
+   tillbaka pekaren globalt på alla klickbara knappar (utom avstängda) så
+   att hela sajten känns konsekvent klickbar, inte bara <a>-länkarna som
+   redan har pekare som standard. */
+button:not(:disabled),
+[role='button'] {
+  cursor: pointer;
+}

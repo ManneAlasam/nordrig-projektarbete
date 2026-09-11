@@ -8,6 +8,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { FormsModule } from '@angular/forms';
+import { BasketService } from '../../services/basket';
 
 @Component({
   imports: [
@@ -31,6 +32,8 @@ export class Header {
   readonly searchValue = signal('');
 
   private router = inject(Router);
+
+  basketService = inject(BasketService);
 
   toggleMenu(): void {
     this.isMenuOpen.update((open) => !open);
