@@ -1,0 +1,28 @@
+<!-- Egen admin-shell enligt wireframen: topprad "Administration" + vänster
+     sidomeny, i stället för kundens Header/Footer (se PublicLayout). -->
+<div class="min-h-screen bg-bg">
+  <header class="border-b border-line bg-surface px-4 py-3">
+    <h1 class="text-lg font-semibold text-ink">Administration</h1>
+  </header>
+
+  <div class="mx-auto flex max-w-7xl">
+    <!-- Sidomeny med bara "Produkter" än så länge — enda admin-sektionen
+         wireframen kräver. -->
+    <aside class="w-48 shrink-0 border-r border-line px-4 py-6">
+      <nav class="flex flex-col gap-1">
+        <a
+          routerLink="/admin/products"
+          class="rounded-md px-3 py-2 text-sm text-ink hover:bg-surface-2"
+        >
+          Produkter
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Renderar admin-product-list eller admin-new-product beroende på
+         vilken admin-route som är aktiv, se app.routes.ts. -->
+    <main class="flex-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>

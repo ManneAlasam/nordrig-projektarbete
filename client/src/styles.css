@@ -38,3 +38,18 @@ button:not(:disabled),
 [role='button'] {
   cursor: pointer;
 }
+
+/* Webbläsare känner bara till riktiga HTML-taggar. En Angular-komponents
+   egen tagg (app-root, app-admin-layout osv.) är för webbläsaren en okänd
+   tagg, och sådana får display: inline som standard (precis som en span)
+   — en inline-behållare krymper till sitt innehålls naturliga bredd i
+   stället för att sträcka sig ut till hela skärmen, vilket bröt mx-auto-
+   centrering på breda skärmar. Sätter tillbaka block på alla egna
+   layout-komponenttaggar. */
+app-root,
+app-header,
+app-footer,
+app-public-layout,
+app-admin-layout {
+  display: block;
+}

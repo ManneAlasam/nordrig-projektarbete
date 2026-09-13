@@ -1,10 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { LucideTrash, LucideCheck } from '@lucide/angular';
 import { BasketService } from '../../services/basket';
 
 @Component({
-  imports: [RouterLink, LucideTrash, LucideCheck],
+  imports: [LucideTrash, LucideCheck],
   selector: 'app-checkout',
   styleUrl: './checkout.css',
   templateUrl: './checkout.html',
