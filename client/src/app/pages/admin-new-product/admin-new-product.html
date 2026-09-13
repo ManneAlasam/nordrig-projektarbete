@@ -1,1 +1,112 @@
-<p>admin-new-product works!</p>
+<section class="max-w-xl px-4 py-8">
+  <h1 class="mb-6 text-xl font-semibold text-ink">Ny produkt</h1>
+
+  <form
+    (ngSubmit)="
+      createProduct({
+        name: name.value,
+        description: description.value,
+        image: image.value,
+        brand: brand.value,
+        sku: sku.value,
+        price: price.value,
+        publishDate: publishDate.value,
+      })
+    "
+    class="flex flex-col gap-4"
+  >
+    <div class="flex flex-col gap-1">
+      <label for="name" class="text-sm text-muted">Namn</label>
+      <input
+        #name
+        id="name"
+        type="text"
+        maxlength="25"
+        required
+        placeholder="Ange namn"
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="description" class="text-sm text-muted">Beskrivning</label>
+      <textarea
+        #description
+        id="description"
+        required
+        rows="4"
+        placeholder="Ange beskrivning"
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="image" class="text-sm text-muted">Bild</label>
+      <input
+        #image
+        id="image"
+        type="url"
+        required
+        placeholder="Ange URL"
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="brand" class="text-sm text-muted">Märke</label>
+      <input
+        #brand
+        id="brand"
+        type="text"
+        required
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="sku" class="text-sm text-muted">SKU</label>
+      <input
+        #sku
+        id="sku"
+        type="text"
+        pattern="[A-Z]{3}[0-9]{3}"
+        title="Format: tre versaler + tre siffror, t.ex. ABC123"
+        required
+        placeholder="Ange SKU"
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="price" class="text-sm text-muted">Pris</label>
+      <input
+        #price
+        id="price"
+        type="number"
+        min="0"
+        required
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="publish-date" class="text-sm text-muted"
+        >Publiceringsdatum</label
+      >
+      <input
+        #publishDate
+        id="publish-date"
+        type="date"
+        required
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="mt-2 w-fit rounded-md bg-orange px-5 py-3 text-sm font-semibold text-bg hover:bg-orange-deep"
+    >
+      Lägg till
+    </button>
+  </form>
+</section>

@@ -1,11 +1,15 @@
 <!-- Egen admin-shell enligt wireframen: topprad "Administration" + vänster
      sidomeny, i stället för kundens Header/Footer (se PublicLayout). -->
 <div class="min-h-screen bg-bg">
-  <header class="border-b border-line bg-surface px-4 py-3">
+  <header
+    class="flex items-center justify-between border-b border-line bg-surface px-4 py-3"
+  >
     <h1 class="text-lg font-semibold text-ink">Administration</h1>
+    <a routerLink="/" class="text-sm text-muted hover:text-orange">
+      Till sajten
+    </a>
   </header>
-
-  <div class="mx-auto flex max-w-7xl">
+  <div class="flex">
     <!-- Sidomeny med bara "Produkter" än så länge — enda admin-sektionen
          wireframen kräver. -->
     <aside class="w-48 shrink-0 border-r border-line px-4 py-6">
