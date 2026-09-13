@@ -15,7 +15,6 @@ function createSlug(name: string): string {
 
 // Hämtar alla produkter eller filtrerar på söktermen om den finns
 // Sorterat på nyaste publicerad först
-
 export function getAllProducts(query?: string): Product[] {
   if (query) {
     return db
@@ -32,7 +31,7 @@ export function getAllProducts(query?: string): Product[] {
 }
 
 // Hämtar en enskild produkt baserat på dess slug.
-// Returnerar undefined om ingen produkt matcher.
+// Returnerar undefined om ingen produkt matchar.
 export function getProductBySlug(slug: string): Product | undefined {
   return db.prepare(`SELECT * FROM products WHERE slug = ?`).get(slug) as
     Product | undefined;
