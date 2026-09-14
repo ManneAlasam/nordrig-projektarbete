@@ -11,6 +11,7 @@
         sku: sku.value,
         price: price.value,
         publishDate: publishDate.value,
+        category: category.value,
       })
     "
     class="flex flex-col gap-4"
@@ -100,6 +101,21 @@
         required
         class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
       />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="category" class="text-sm text-muted">Kategori</label>
+      <select
+        #category
+        id="category"
+        required
+        class="rounded-md border border-line bg-surface-2 px-3 py-2 text-sm text-ink"
+      >
+        <option value="" disabled selected>Välj kategori</option>
+        <option value="Datorkomponenter">Datorkomponenter</option>
+        <option value="Datortillbehör">Datortillbehör</option>
+        <option value="Nätverk">Nätverk</option>
+      </select>
     </div>
 
     <button

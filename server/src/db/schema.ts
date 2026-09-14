@@ -13,6 +13,7 @@ db.exec(`
   price INTEGER NOT NULL,
   image TEXT NOT NULL,
   publishDate TEXT NOT NULL,
+  category TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE
   )
 `);

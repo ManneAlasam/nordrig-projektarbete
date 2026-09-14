@@ -30,4 +30,4 @@ Content-Type: application/json
 ###
 
 ### Ta bort en produkt (byt ut mot ett riktigt id från svaret ovan)
-DELETE http://localhost:3000/api/products/2
+DELETE http://localhost:3000/api/products/19

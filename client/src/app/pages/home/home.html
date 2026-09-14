@@ -27,11 +27,37 @@
   </div>
 </section>
 
+<section class="mx-auto hidden max-w-7xl px-4 py-8 lg:block">
+  <div class="grid grid-cols-3 gap-4">
+    @for (spot of spots; track spot.title) {
+      <a
+        [routerLink]="['/search']"
+        [queryParams]="{ category: spot.title }"
+        class="group relative flex h-48 items-end overflow-hidden rounded-lg"
+      >
+        <img
+          [src]="spot.image"
+          [alt]="spot.title"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-linear-to-t from-bg from-10% via-bg/40 to-transparent"
+        ></div>
+        <span
+          class="relative z-10 p-4 text-lg font-semibold text-ink group-hover:text-orange"
+        >
+          {{ spot.title }}
+        </span>
+      </a>
+    }
+  </div>
+</section>
+
 <section class="mx-auto max-w-7xl px-4 py-8">
   <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
     <h2 class="text-xl font-semibold text-ink">Populära produkter</h2>
     <span class="text-sm text-muted"
-      >Visar {{ products.value().length }} produkter</span
+      >Visar {{ featuredProducts().length }} produkter</span
     >
   </div>
 
@@ -39,11 +65,11 @@
     <p class="text-sm text-muted">Laddar produkter...</p>
   } @else if (products.error()) {
     <p class="text-sm text-red-400">Kunde inte hämta produkter just nu.</p>
-  } @else if (products.value().length === 0) {
+  } @else if (featuredProducts().length === 0) {
     <p class="text-sm text-muted">Inga produkter tillgängliga just nu.</p>
   } @else {
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      @for (product of products.value(); track product.id) {
+      @for (product of featuredProducts(); track product.id) {
         <a
           [routerLink]="['/products', product.slug]"
           class="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface"
@@ -68,7 +94,7 @@
           <img
             [src]="product.image"
             [alt]="product.name"
-            class="aspect-square w-full object-cover"
+            class="aspect-square w-full object-contain p-4"
           />
 
           <div class="flex flex-col gap-1 p-3">

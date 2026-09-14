@@ -15,19 +15,25 @@ function createSlug(name: string): string {
 
 // Hämtar alla produkter eller filtrerar på söktermen om den finns
 // Sorterat på nyaste publicerad först
-export function getAllProducts(query?: string): Product[] {
+export function getAllProducts(query?: string, category?: string): Product[] {
+  const conditions: string[] = ['publishDate <= ?'];
+  const params: string[] = [new Date().toISOString()];
+
   if (query) {
-    return db
-      .prepare(
-        `SELECT * FROM products WHERE name LIKE ? AND publishDate <= ? ORDER BY publishDate DESC`,
-      )
-      .all(`%${query}%`, new Date().toISOString()) as Product[];
+    conditions.push('name LIKE ?');
+    params.push(`%${query}%`);
   }
+
+  if (category) {
+    conditions.push('category = ?');
+    params.push(category);
+  }
+
   return db
     .prepare(
-      `SELECT * FROM products WHERE publishDate <= ? ORDER BY publishDate DESC`,
+      `SELECT * FROM products WHERE ${conditions.join(' AND ')} ORDER BY publishDate DESC`,
     )
-    .all(new Date().toISOString()) as Product[];
+    .all(...params) as Product[];
 }
 
 // Hämtar en enskild produkt baserat på dess slug.
@@ -47,6 +53,7 @@ export function createProduct(data: {
   price: number;
   image: string;
   publishDate: string;
+  category: string;
 }): number {
   const slug = createSlug(data.name);
 
@@ -61,9 +68,10 @@ export function createProduct(data: {
       price,
       image,
       publishDate,
+      category,
       slug
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -74,6 +82,7 @@ export function createProduct(data: {
       data.price,
       data.image,
       data.publishDate,
+      data.category,
       slug,
     );
 

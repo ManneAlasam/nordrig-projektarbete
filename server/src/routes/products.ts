@@ -13,10 +13,11 @@ productsRouter.get('/', (req, res) => {
   res.json(getAllProducts());
 });
 
-// Söker produkter där namn innehåller söktermen
+// Söker produkter där namn innehåller söktermen och/eller filtrerar på kategori
 productsRouter.get('/search', (req, res) => {
   const query = String(req.query.q ?? '');
-  res.json(getAllProducts(query));
+  const category = String(req.query.category ?? '');
+  res.json(getAllProducts(query, category || undefined));
 });
 
 // Hämtar en produkt baserat på dess slug, för produktdetaljsidan
@@ -33,7 +34,8 @@ productsRouter.get('/:slug', (req, res) => {
 
 // Skapar en ny produkt
 productsRouter.post('/', (req, res) => {
-  const { name, description, brand, sku, price, image, publishDate } = req.body;
+  const { name, description, brand, sku, price, image, publishDate, category } =
+    req.body;
 
   if (!name) {
     return res.status(400).json({ message: 'Product name is required' });
@@ -58,6 +60,9 @@ productsRouter.post('/', (req, res) => {
       .status(400)
       .json({ message: 'Product publish date is required' });
   }
+  if (!category) {
+    return res.status(400).json({ message: 'Product category is required' });
+  }
 
   const id = createProduct({
     name,
@@ -67,6 +72,7 @@ productsRouter.post('/', (req, res) => {
     price,
     image,
     publishDate,
+    category,
   });
 
   res.status(201).json({ id });

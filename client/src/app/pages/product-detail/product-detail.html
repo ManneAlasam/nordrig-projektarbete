@@ -8,7 +8,7 @@
       <img
         [src]="p.image"
         [alt]="p.name"
-        class="aspect-square w-full rounded-lg object-cover sm:w-1/2"
+        class="aspect-square w-full rounded-lg bg-surface object-contain p-4 sm:w-1/2"
       />
 
       <div class="flex flex-col gap-4 sm:w-1/2">
@@ -71,7 +71,7 @@
               <img
                 [src]="similar.image"
                 [alt]="similar.name"
-                class="aspect-square w-full object-cover"
+                class="aspect-square w-full object-contain p-4"
               />
               <div class="flex flex-col gap-1 p-3">
                 <div class="flex items-start justify-between gap-2">
@@ -104,7 +104,7 @@
               <img
                 [src]="similar.image"
                 [alt]="similar.name"
-                class="aspect-square w-full object-cover"
+                class="aspect-square w-full object-contain p-4"
               />
               <div class="flex flex-col gap-1 p-3">
                 <span class="text-sm font-semibold text-ink">{{
