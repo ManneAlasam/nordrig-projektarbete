@@ -1,5 +1,7 @@
 <footer class="border-t border-line bg-surface">
-  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-5 sm:grid-cols-4">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-5 sm:grid-cols-4"
+  >
     <div class="flex items-center gap-2 text-sm text-muted font-bold">
       <svg lucideGlobe [size]="30" class="shrink-0 text-orange"></svg>
       Fri frakt över 999 kr
@@ -22,71 +24,131 @@
     <div
       class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:grid-cols-3"
     >
-    <div>
-      <h3 class="mb-2 text-sm font-semibold text-ink">Populära kategorier</h3>
-      <nav class="flex flex-col gap-1.5">
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
+      <div>
+        <h3>
+          <button
+            type="button"
+            (click)="toggleSection('categories')"
+            [attr.aria-expanded]="openSection() === 'categories'"
+            class="mb-2 flex w-full items-center justify-between text-sm font-semibold text-ink sm:pointer-events-none"
+          >
+            Populära kategorier
+            <svg
+              lucideChevronDown
+              aria-hidden="true"
+              [size]="16"
+              class="shrink-0 transition-transform sm:hidden"
+              [class.rotate-180]="openSection() === 'categories'"
+            ></svg>
+          </button>
+        </h3>
+        <nav
+          [class.hidden]="openSection() !== 'categories'"
+          [class.flex]="openSection() === 'categories'"
+          class="flex-col gap-1.5 sm:flex"
         >
-          Processorer
-        </button>
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
-        >
-          Grafikkort
-        </button>
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
-        >
-          RAM
-        </button>
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
-        >
-          Lagring
-        </button>
-      </nav>
-    </div>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Processorer
+          </button>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Grafikkort
+          </button>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            RAM
+          </button>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Lagring
+          </button>
+        </nav>
+      </div>
 
-    <div>
-      <h3 class="mb-2 text-sm font-semibold text-ink">Mina sidor</h3>
-      <nav class="flex flex-col gap-1.5">
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
+      <div>
+        <h3>
+          <button
+            type="button"
+            (click)="toggleSection('pages')"
+            [attr.aria-expanded]="openSection() === 'pages'"
+            class="mb-2 flex w-full items-center justify-between text-sm font-semibold text-ink sm:pointer-events-none"
+          >
+            Mina sidor
+            <svg
+              lucideChevronDown
+              aria-hidden="true"
+              [size]="16"
+              class="shrink-0 transition-transform sm:hidden"
+              [class.rotate-180]="openSection() === 'pages'"
+            ></svg>
+          </button>
+        </h3>
+        <nav
+          [class.hidden]="openSection() !== 'pages'"
+          [class.flex]="openSection() === 'pages'"
+          class="flex-col gap-1.5 sm:flex"
         >
-          Mina ordrar
-        </button>
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
-        >
-          Mitt konto
-        </button>
-      </nav>
-    </div>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Mina ordrar
+          </button>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Mitt konto
+          </button>
+        </nav>
+      </div>
 
-    <div>
-      <h3 class="mb-2 text-sm font-semibold text-ink">Kundtjänst</h3>
-      <nav class="flex flex-col gap-1.5">
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
+      <div>
+        <h3>
+          <button
+            type="button"
+            (click)="toggleSection('support')"
+            [attr.aria-expanded]="openSection() === 'support'"
+            class="mb-2 flex w-full items-center justify-between text-sm font-semibold text-ink sm:pointer-events-none"
+          >
+            Kundtjänst
+            <svg
+              lucideChevronDown
+              aria-hidden="true"
+              [size]="16"
+              class="shrink-0 transition-transform sm:hidden"
+              [class.rotate-180]="openSection() === 'support'"
+            ></svg>
+          </button>
+        </h3>
+        <nav
+          [class.hidden]="openSection() !== 'support'"
+          [class.flex]="openSection() === 'support'"
+          class="flex-col gap-1.5 sm:flex"
         >
-          Returpolicy
-        </button>
-        <button
-          type="button"
-          class="text-left text-sm text-muted hover:text-orange"
-        >
-          Integritetspolicy
-        </button>
-      </nav>
-    </div>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Returpolicy
+          </button>
+          <button
+            type="button"
+            class="text-left text-sm text-muted hover:text-orange"
+          >
+            Integritetspolicy
+          </button>
+        </nav>
+      </div>
     </div>
   </div>
 

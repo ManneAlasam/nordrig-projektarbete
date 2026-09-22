@@ -12,10 +12,12 @@ export class BasketService {
   // Read only utåt. Komponenter får läsa korgen som en signal
   readonly items = this._items.asReadonly();
 
+  //Total antal varor i korgen.
   readonly totalItems = computed(() =>
     this._items().reduce((sum, item) => sum + item.quantity, 0),
   );
 
+  // Totalsumman för hela korgen.
   readonly totalPrice = computed(() =>
     this._items().reduce(
       (sum, item) => sum + item.product.price * item.quantity,

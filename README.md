@@ -55,19 +55,19 @@ npm install -D @types/better-sqlite3
 - `npm install express` added Express as a runtime dependency.
 - `npm install -D typescript tsx @types/node @types/express` added TypeScript itself, `tsx` (runs TypeScript directly during development via `npm run dev`), and the type definitions needed for Node and Express.
 - `npm install better-sqlite3` added the database driver as a runtime dependency.
-- `npm install -D @types/better-sqlite3` added its type definitions, the same way as for Express above.
+- `npm install -D @types/better-sqlite3` added its type definitions the same way as for Express above.
 
-This section is just documentation of how the project came to be — running `npm install` as described under **Installation** installs everything from `package.json` in one go, so these commands don't need to be run again.
+This section is just documentation of how the project came to be, running `npm install` as described under **Installation** installs everything from `package.json` in one go, so these commands don't need to be run again.
 
 ## Pages
 
-- **Home** — hero section and product grid with a "New" badge for products published in the last 7 days.
-- **Search results** — filters products by name via the search field in the header.
-- **Product detail** — a single product with a dynamic page title and a carousel of similar products.
-- **Basket** — edit quantities or remove products, saved to the browser's localStorage.
-- **Checkout** — customer details form and a summary of the basket.
-- **Admin: product list** (`/admin/products`) — table of all products with the ability to delete.
-- **Admin: new product** (`/admin/products/new`) — form for adding a new product.
+- **Home** - hero section, three category spotlights ("Spots"), and a product grid with a "New" badge for products published in the last 7 days.
+- **Search results** - filters products by name via the search field in the header, or by category via the Spots links.
+- **Product detail** . a single product with a dynamic page title and a carousel of similar products.
+- **Basket** - edit quantities or remove products, with a grand total, saved to the browser's localStorage.
+- **Checkout** - customer details form and a summary of the basket.
+- **Admin: product list** (`/admin/products`) - table of all products with the ability to delete.
+- **Admin: new product** (`/admin/products/new`) - form for adding a new product.
 
 ## Tech stack
 

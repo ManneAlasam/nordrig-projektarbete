@@ -36,11 +36,14 @@ export class ProductDetail {
     defaultValue: [],
   });
 
-  // Alla produkter utom den som visas just nu
+  // Slumpade produkter för rätt kategori förutom den som visas just nu
   similarProducts = computed(() => {
     const current = this.product.value();
     if (!current) return [];
-    return this.allProducts.value().filter((p) => p.id !== current.id);
+    const sameCategory = this.allProducts
+      .value()
+      .filter((p) => p.id !== current.id && p.category === current.category);
+    return [...sameCategory].sort(() => Math.random() - 0.5).slice(0, 5);
   });
 
   // Index för första synliga kortet i karusellen.

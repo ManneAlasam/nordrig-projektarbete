@@ -52,6 +52,21 @@
           }
         </tbody>
       </table>
+
+      <tfoot>
+        <tr>
+          <td
+            colspan="2"
+            class="py-3 pr-4 text-right font-semibold text-2xl text-ink"
+          >
+            Totalt:
+          </td>
+          <td class="py-3 pr-4 font-semibold text-2xl text-ink">
+            {{ basketService.totalPrice() }} kr
+          </td>
+          <td colspan="2"></td>
+        </tr>
+      </tfoot>
     </div>
 
     <h2 class="mt-8 mb-4 text-lg font-semibold text-ink">Kunduppgifter</h2>

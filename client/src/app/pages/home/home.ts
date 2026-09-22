@@ -15,43 +15,35 @@ export class Home {
     defaultValue: [],
   });
 
-  // De tre spot-komponenterna på startsidan (endast synliga från ≥1024px
-  // enligt wireframen). Länkar vidare till sökresultat filtrerat på kategori.
-  spots: { image: string; title: string }[] = [
-    {
-      image: 'https://cdn.inet.se/product/1600x900/5414601_0.png',
-      title: 'Datorkomponenter',
-    },
-    {
-      image: 'https://cdn.inet.se/product/1600x900/6103125_3.png',
-      title: 'Datortillbehör',
-    },
-    {
-      image: 'https://cdn.inet.se/product/1600x900/5413813_0.png',
-      title: 'Nätverk',
-    },
-  ];
-
-  // Kuraterad urval av SKU:er för startsidans "Populära produkter" - mest
-  // komponenter, med några gaming-tillbehör inblandade. Ordningen i listan
-  // styr visningsordningen.
-  private featuredSkus = [
-    'CPU001',
-    'GPU002',
-    'RAM003',
-    'SSD004',
-    'MBO007',
-    'MUS008',
-    'KEY009',
-    'HEA010',
-  ];
-
-  featuredProducts = computed(() => {
-    const bySku = new Map(this.products.value().map((p) => [p.sku, p]));
-    return this.featuredSkus
-      .map((sku) => bySku.get(sku))
-      .filter((p): p is Product => !!p);
+  // De unika kategorierna som finns bland produkterna, hämtade från databasen.
+  // Sortering sker alfabetiskt
+  private categories = computed(() => {
+    const products = this.products.value();
+    const unique = new Set(products.map((p) => p.category));
+    return [...unique].sort((a, b) => a.localeCompare(b, 'sv'));
   });
+
+  // De tre spot-komponenterna på startsidan (endast synliga från ≥1024px
+  // enligt wireframen). Både vilka kategorier som visas och bilden för
+  // respektive kategori kommer nu från riktiga produkter i databasen.
+  spots = computed(() => {
+    const products = this.products.value();
+    return this.categories()
+      .slice(0, 3)
+      .map((title: string) => {
+        const inCategory = products.filter((p) => p.category === title);
+        const random =
+          inCategory[Math.floor(Math.random() * inCategory.length)];
+        return { title, image: random?.image ?? '' };
+      });
+  });
+
+  // De 8 senast publicerade produkterna. products.value() kommer redan
+  // sorterad med senaste publishDate först (se ORDER BY i backend), så
+  // vi behöver bara plocka de första 8.
+  featuredProducts = computed(() => this.products.value().slice(0, 8));
+
+  heroProduct = computed(() => this.products.value()[0]);
 
   isNew(publishDate: string): boolean {
     const daysSincePublish =

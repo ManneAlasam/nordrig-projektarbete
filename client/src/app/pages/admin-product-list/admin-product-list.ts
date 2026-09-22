@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideTrash } from '@lucide/angular';
-import { httpResource } from '@angular/common/http';
+import { httpResource, HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { Product } from '../../models/products';
 
 @Component({
@@ -11,12 +12,14 @@ import { Product } from '../../models/products';
   templateUrl: './admin-product-list.html',
 })
 export class AdminProductList {
+  private http = inject(HttpClient);
+
   products = httpResource<Product[]>(() => '/api/products', {
     defaultValue: [],
   });
 
   async deleteProduct(id: number): Promise<void> {
-    await fetch(`/api/products/${id}`, { method: 'DELETE' });
+    await firstValueFrom(this.http.delete(`/api/products/${id}`));
     this.products.reload();
   }
 }

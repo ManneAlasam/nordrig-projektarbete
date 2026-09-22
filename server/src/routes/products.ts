@@ -64,18 +64,32 @@ productsRouter.post('/', (req, res) => {
     return res.status(400).json({ message: 'Product category is required' });
   }
 
-  const id = createProduct({
-    name,
-    description,
-    brand,
-    sku,
-    price,
-    image,
-    publishDate,
-    category,
-  });
+  try {
+    const id = createProduct({
+      name,
+      description,
+      brand,
+      sku,
+      price,
+      image,
+      publishDate,
+      category,
+    });
 
-  res.status(201).json({ id });
+    res.status(201).json({ id });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message.includes('UNIQUE constraint failed')
+    ) {
+      res
+        .status(409)
+        .json({ message: 'Ett SKU eller namn med samma värde finns redan' });
+      return;
+    }
+
+    res.status(500).json({ message: 'Kunde inte skapa produkten' });
+  }
 });
 
 // Tar bort en produkt
